@@ -1,0 +1,4 @@
+---
+import posts from './posts'
+---
+{posts.slice(0,Astro.props.limit).map(({url,frontmatter:p})=><a class="row" href={url}><div><time datetime={p.date}>{new Date(p.date+'T12:00:00').toLocaleDateString('pt-BR',{dateStyle:'medium'})}</time><br/><strong>{p.title}</strong><small>{p.description}</small></div><span>↗</span></a>)}

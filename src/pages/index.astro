@@ -1,0 +1,14 @@
+---
+import Base from '../Base.astro'
+import List from '../List.astro'
+---
+<Base>
+<svg viewBox="0 0 120 120" width="19%" style="float:right;margin-left:12px" aria-hidden="true">
+{Array.from({length:16},(_,i)=><ellipse cx="60" cy="60" rx="53" ry="22" fill="none" stroke="var(--accent)" transform={'rotate('+i*11.25+' 60 60)'}/> )}
+</svg>
+<h1>Matheus<br/>Tramontini<span>.</span></h1>
+<p>Escrevo sobre tecnologia e inteligência artificial. Aqui você encontra minhas notas e pequenos experimentos para testar no navegador.</p>
+<h2>Últimos artigos</h2><List limit={3}/>
+<h2>Direto do Lab</h2>
+<a class="box" href="/lab/"><strong>Quanto cabe no contexto de uma IA? <span>↗</span></strong><br/><small>Ajuste o histórico e veja quanto espaço sobra para a resposta.</small></a>
+</Base>

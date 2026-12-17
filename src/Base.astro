@@ -1,0 +1,44 @@
+---
+const {title='Matheus Tramontini',description='Artigos e experimentos sobre tecnologia e inteligência artificial.'}=Astro.props
+const links=[['/','Início'],['/blog/','Blog'],['/lab/','Lab'],['/sobre/','Sobre']]
+---
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
+<title>{title==='Matheus Tramontini'?title:title+' · Matheus Tramontini'}</title>
+<meta name="description" content={description}/><link rel="canonical" href={Astro.url}/>
+<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+<script is:inline>
+try{document.documentElement.dataset.theme=localStorage.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}
+</script>
+</head><body>
+<header><a class="mark" href="/" aria-label="Matheus Tramontini">mt<span>.</span></a>
+<nav>{links.map(([url,label])=><a href={url} aria-current={Astro.url.pathname===url?'page':undefined}>{label}</a>)}</nav>
+<button aria-label="Alternar tema" onclick="const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';localStorage.theme=d.theme">◐</button></header>
+<main><slot/></main>
+<footer>Matheus Tramontini<a href="https://github.com/tramontini">GitHub ↗</a><a href="/rss.xml">RSS</a></footer>
+</body></html>
+<style is:global>
+:root{--bg:#faf9f6;--ink:#202124;--dim:#595959;--accent:#6042d9;--line:#dedcd6;--wash:#efebff}
+[data-theme=dark]{color-scheme:dark;--bg:#18181d;--ink:#faf9f6;--dim:#bdbcc6;--accent:#b7a6ff;--line:#36363f;--wash:#2c2644}
+body{max-width:690px;margin:auto;padding:0 6%;background:var(--bg);color:var(--ink);font:18px/1.65 system-ui}
+header,nav,footer,.row{display:flex;align-items:center;gap:clamp(12px,3vw,26px)}
+header,footer{font-size:15px;padding:30px 0;color:var(--dim)}
+nav,footer a:first-child{margin-left:auto}
+a{color:inherit;text-decoration:none}
+a:hover,[aria-current],span,main p a,button{color:var(--accent)}
+.mark{font:bold 30px system-ui;letter-spacing:-2px;color:var(--ink)}
+button{cursor:pointer;background:none;border:0;font-size:24px;padding:0}
+main{margin:65px 0 90px;min-height:50vh}
+h1,h2,h3{line-height:1.12;letter-spacing:-.045em}
+h1{font:normal clamp(40px,7vw,62px)/1.06 Georgia;letter-spacing:-.055em;margin:0 0 24px}
+h2{margin:54px 0 16px;font-size:23px}
+p{max-width:60ch}
+small,footer,time{color:var(--dim);font-size:14px}
+footer,.row{border-top:1px solid var(--line)}
+.row{padding:21px 0;justify-content:space-between}
+.row small{display:block;margin-top:5px}
+.box{display:block;background:var(--wash);padding:24px;border-radius:18px}
+input,meter{width:100%;accent-color:var(--accent)}
+@media(max-width:500px){header{font-size:13px}main{margin-top:34px}body{font-size:16px}}
+</style>

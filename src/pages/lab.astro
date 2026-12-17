@@ -1,0 +1,20 @@
+---
+import Base from '../Base.astro'
+---
+<Base title="Lab"><h1>Quanto cabe no contexto de uma IA<span>?</span></h1>
+<p>Imagine uma janela de 8.192 tokens. As instruções e a pergunta ocupam 1.024. Queremos reservar 2.048 para a resposta.</p>
+<div class="box"><label>Histórico em tokens <input type="range" min="0" max="7168" step="128" value="4096"/></label>
+<meter aria-label="Espaço ocupado pela entrada" max="8192" value="5120"></meter>
+<output aria-live="polite"></output></div>
+<p>Este exemplo usa limites fictícios e considera apenas o espaço compartilhado entre entrada e saída. <a href="/blog/contexto/">Entenda a conta →</a></p>
+</Base>
+<script>
+const slider=document.querySelector('input')!
+function update(){
+ const n=slider.valueAsNumber
+ document.querySelector('meter')!.value=n+1024
+ document.querySelector('output')!.textContent=n+' de histórico. Sobram '+(7168-n)+' tokens. '+(n>5120?'Remova '+(n-5120)+' tokens para atingir a reserva.':'A resposta planejada cabe.')
+}
+slider.oninput=update
+update()
+</script>

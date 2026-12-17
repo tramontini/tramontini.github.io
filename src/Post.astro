@@ -1,0 +1,5 @@
+---
+import Base from './Base.astro'
+const p=Astro.props.frontmatter
+---
+<Base {...p}><h1>{p.title}</h1><slot/><p><a href="/blog/">← Todos os artigos</a></p></Base>
