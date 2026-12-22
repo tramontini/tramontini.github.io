@@ -1,0 +1,24 @@
+---
+import Base from '../../Base.astro'
+import {medium} from '../../posts'
+export function getStaticPaths(){
+  return medium.map(post=>({params:{slug:post.frontmatter.slug},props:post}))
+}
+const {frontmatter:p,body}=Astro.props
+---
+<Base {...p}>
+  <article lang={p.lang}>
+    <h1>{p.title}</h1>
+    <p lang="pt-BR"><small>{p.date.split('-').reverse().join('/')} · <a href={p.original}>Original no Medium ↗</a></small></p>
+    <Fragment set:html={body}/>
+  </article>
+  <p><a href="/blog/">← Todos os artigos</a></p>
+</Base>
+<style is:global>
+article {overflow-wrap:anywhere}
+article figure {margin:2rem 0;text-align:center}
+article img {max-width:100%;height:auto}
+article figcaption {font-size:.85em;color:var(--dim)}
+article pre {overflow:auto;background:var(--wash);padding:1em;font-size:.85em}
+article a {color:var(--accent);text-decoration:underline}
+</style>
