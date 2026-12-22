@@ -8,6 +8,7 @@ const links=[['/','Início'],['/blog/','Blog'],['/lab/','Lab'],['/sobre/','Sobre
 <title>{title==='Matheus Tramontini'?title:title+' · Matheus Tramontini'}</title>
 <meta name="description" content={description}/><link rel="canonical" href={Astro.url}/>
 <link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+{Astro.props.editions?.map(({slug,lang})=><link rel="alternate" hreflang={lang} href={new URL('/blog/'+slug+'/',Astro.site)}/>)}
 <script is:inline>
 try{document.documentElement.dataset.theme=localStorage.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}
 </script>

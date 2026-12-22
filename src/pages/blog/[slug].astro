@@ -7,6 +7,9 @@ export function getStaticPaths(){
 const {frontmatter:p,body}=Astro.props
 ---
 <Base {...p}>
+  {p.editions && <nav class="languages" aria-label="Idioma do artigo">
+    {p.editions.map(({slug,lang,label})=><a lang={lang} hreflang={lang} href={'/blog/'+slug+'/'} aria-current={slug===p.slug?'page':undefined}>{label}</a>)}
+  </nav>}
   <article lang={p.lang}>
     <h1>{p.title}</h1>
     <p lang="pt-BR"><small>{p.date.split('-').reverse().join('/')} · <a href={p.original}>Original no Medium ↗</a></small></p>
@@ -15,6 +18,9 @@ const {frontmatter:p,body}=Astro.props
   <p><a href="/blog/">← Todos os artigos</a></p>
 </Base>
 <style is:global>
+.languages{display:inline-flex;gap:0;padding:4px;border:1px solid var(--line);border-radius:24px;margin-bottom:24px;font-size:15px}
+.languages a{padding:5px 15px;border-radius:20px}
+.languages [aria-current]{background:var(--wash);font-weight:600}
 article {overflow-wrap:anywhere}
 article figure {margin:2rem 0;text-align:center}
 article img {max-width:100%;height:auto}

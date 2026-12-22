@@ -1,4 +1,15 @@
 ---
 import posts from './posts'
 ---
-{posts.slice(0,Astro.props.limit).map(({url,frontmatter:p})=><a class="row" href={url}><div><time datetime={p.date}>{new Date(p.date+'T12:00:00').toLocaleDateString('pt-BR',{dateStyle:'medium'})}</time><br/><strong>{p.title}</strong><small>{p.description}</small></div><span>↗</span></a>)}
+{posts.slice(0,Astro.props.limit).map(({url,frontmatter:p})=>
+  <div class="row">
+    <div>
+      <time datetime={p.date}>{new Date(p.date+'T12:00:00').toLocaleDateString('pt-BR',{dateStyle:'medium'})}</time><br/>
+      <a href={url}><strong>{p.title}</strong> <span>↗</span></a>
+      <small>{p.editions ? p.editions.map(({slug,label,lang},i)=>
+        <>{i>0 && ' · '}<a lang={lang} hreflang={lang} href={'/blog/'+slug+'/'}>{label}</a></>
+      ) : p.description}</small>
+    </div>
+  </div>
+)}
+<style>small a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}</style>
