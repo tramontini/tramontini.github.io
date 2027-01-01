@@ -1,21 +1,23 @@
 ---
 import Base from '../../Base.astro'
+import {isEnglish} from '../../language'
 import {medium} from '../../posts'
 export function getStaticPaths(){
   return medium.map(post=>({params:{slug:post.frontmatter.slug},props:post}))
 }
 const {frontmatter:p,body}=Astro.props
+const english=isEnglish(p.lang)
 ---
-<Base {...p}>
-  {p.editions && <nav class="languages" aria-label="Idioma do artigo">
+<Base {...p} description={english ? p.title : p.description}>
+  {p.editions && <nav class="languages" aria-label={english?'Article language':'Idioma do artigo'}>
     {p.editions.map(({slug,lang,label})=><a lang={lang} hreflang={lang} href={'/blog/'+slug+'/'} aria-current={slug===p.slug?'page':undefined}>{label}</a>)}
   </nav>}
   <article lang={p.lang}>
     <h1>{p.title}</h1>
-    <p lang="pt-BR"><small>{p.date.split('-').reverse().join('/')} · <a href={p.original}>Original no Medium ↗</a></small></p>
+    <p><small>{english ? new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{dateStyle:'medium'}) : p.date.split('-').reverse().join('/')} · <a href={p.original}>{english?'Original on Medium':'Original no Medium'} ↗</a></small></p>
     <Fragment set:html={body}/>
   </article>
-  <p><a href="/blog/">← Todos os artigos</a></p>
+  <p><a href={english?'/en/':'/blog/'}>{english?'← All English posts':'← Todos os artigos'}</a></p>
 </Base>
 <style is:global>
 .languages{display:inline-flex;gap:0;padding:4px;border:1px solid var(--line);border-radius:24px;margin-bottom:24px;font-size:15px}

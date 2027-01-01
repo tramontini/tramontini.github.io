@@ -1,5 +1,7 @@
 ---
 import Base from './Base.astro'
+import {isEnglish} from './language'
 const p=Astro.props.frontmatter
+const english=isEnglish(p.lang)
 ---
-<Base {...p}><h1>{p.title}</h1><slot/><p><a href="/blog/">← Todos os artigos</a></p></Base>
+<Base {...p}><h1>{p.title}</h1><slot/><p><a href={english?'/en/':'/blog/'}>{english?'← All English posts':'← Todos os artigos'}</a></p></Base>

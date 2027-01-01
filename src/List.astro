@@ -1,14 +1,16 @@
 ---
-import posts from './posts'
+import catalog, {englishPosts} from './posts'
+const {english=false}=Astro.props
+const posts=english ? englishPosts : catalog
 ---
 {posts.slice(0,Astro.props.limit).map(({url,frontmatter:p})=>
   <div class="row">
     <div>
-      <time datetime={p.date}>{new Date(p.date+'T12:00:00').toLocaleDateString('pt-BR',{dateStyle:'medium'})}</time><br/>
+      <time datetime={p.date}>{new Date(p.date+'T12:00:00').toLocaleDateString(english?'en-US':'pt-BR',{dateStyle:'medium'})}</time><br/>
       <a href={url}><strong>{p.title}</strong> <span>↗</span></a>
-      <small>{p.editions ? p.editions.map(({slug,label,lang},i)=>
+      <small>{!english && p.editions ? p.editions.map(({slug,label,lang},i)=>
         <>{i>0 && ' · '}<a lang={lang} hreflang={lang} href={'/blog/'+slug+'/'}>{label}</a></>
-      ) : p.description}</small>
+      ) : english && p.original ? "Originally published on Medium" : p.description}</small>
     </div>
   </div>
 )}
